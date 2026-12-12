@@ -1,0 +1,20 @@
+name: LiemSuperFurnace
+version: '${project.version}'
+main: vn.liem.liemsuperfurnace.LiemSuperFurnacePlugin
+api-version: '1.20'
+author: Liem
+description: Lo nung sieu toc theo world — tick control, nhien lieu vo tan, chong pha
+
+commands:
+  lsf:
+    description: Quan tri LiemSuperFurnace
+    aliases: [liemsuperfurnace, superfurnace]
+    usage: /lsf <reload|info>
+
+permissions:
+  liemsuperfurnace.admin:
+    description: Dung lenh quan tri
+    default: op
+  liemsuperfurnace.bypass:
+    description: Cho phep dap lo va thao tac nhien lieu
+    default: op

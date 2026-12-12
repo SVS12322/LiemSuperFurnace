@@ -1,0 +1,85 @@
+# ============================================================
+#  LiemSuperFurnace — lò nung siêu tốc theo world
+#  Ngoài các world trong danh sách, lò chạy hoàn toàn vanilla.
+# ============================================================
+
+# Danh sách world áp dụng cơ chế siêu tốc.
+# Tên phải khớp chính xác tên world (phân biệt hoa/thường như trong Bukkit).
+worlds:
+  - smelt_world
+  - resource_farm
+
+# Bật/tắt từng loại lò trong các world trên.
+# false = loại đó chạy vanilla dù world nằm trong danh sách.
+furnace-types:
+  FURNACE: true
+  BLAST_FURNACE: true
+  SMOKER: true
+
+# ------------------------------------------------------------
+#  TỐC ĐỘ NẤU
+# ------------------------------------------------------------
+# Hệ số tốc độ nấu. 1.0 = vanilla, 20.0 = nhanh gấp 20 lần.
+# Được ghi thẳng vào cookSpeedMultiplier của lò (Paper API, lưu qua NBT
+# nên không bị vanilla reset mỗi tick).
+# Lưu ý: quá cao (>100) có thể làm lò nấu nhiều mẻ trong 1 tick — vẫn
+# an toàn về dupe vì vanilla tự lo output, nhưng nên để vừa phải.
+cook-speed-multiplier: 20.0
+
+# Số tick tối thiểu cho 1 mẻ nấu. Dùng để chặn trường hợp multiplier quá
+# lớn khiến cookTimeTotal về 0. Mặc định vanilla: FURNACE 200, SMOKER 100,
+# BLAST_FURNACE 200. Đặt 1 = nấu gần như tức thì (vẫn qua 1 tick hợp lệ).
+minimum-cook-ticks: 2
+
+# ------------------------------------------------------------
+#  NHIÊN LIỆU VÔ TẬN
+# ------------------------------------------------------------
+# Bật nhiên liệu vô tận. Khi bật, lò luôn ở trạng thái đang cháy và
+# không tiêu tốn fuel trong slot fuel.
+infinite-fuel: true
+
+# Vật phẩm hiển thị ở slot fuel để người chơi thấy lò "có nhiên liệu".
+# Chỉ là hiển thị — không bị tiêu hao, không lấy ra được.
+# Đặt AIR nếu muốn slot trống.
+# Gợi ý: BLAZE_ROD, COAL, CHARCOAL, LAVA_BUCKET.
+fuel-display-item: BLAZE_ROD
+
+# Số lượng hiển thị ở slot fuel (1-64). Mặc định 64 để trông "đầy" cho người chơi
+# thấy lò luôn sẵn sàng. Plugin tự nạp lại nếu vanilla tiêu hao bớt.
+fuel-display-amount: 64
+
+# Số tick nạp lại burnTime mỗi lần (cao hơn = ít ghi hơn nhưng thanh lửa
+# có thể nhấp nháy nếu quá lớn). 20 = 1 giây, an toàn cho hiển thị.
+burn-refresh-ticks: 20
+
+# Số tick burnTime được set mỗi lần refresh. Phải lớn hơn burn-refresh-ticks
+# để không tắt lửa giữa các lần nạp. 200 = 10 giây.
+burn-duration-ticks: 200
+
+# ------------------------------------------------------------
+#  BẢO VỆ
+# ------------------------------------------------------------
+protection:
+  # Không thể đập lò (trừ người có liemsuperfurnace.bypass)
+  prevent-break: true
+  # Không bị nổ phá (TNT, creeper, bed, ...)
+  prevent-explosion: true
+  # Không bị piston đẩy/kéo
+  prevent-piston: true
+  # Không cho rút/nhấc nhiên liệu khỏi slot fuel
+  prevent-fuel-take: true
+  # Chặn hopper/block rút nhiên liệu ra khỏi slot fuel
+  prevent-fuel-hopper: true
+
+# ------------------------------------------------------------
+#  THÔNG BÁO (hỗ trợ & màu legacy + &#RRGGBB)
+# ------------------------------------------------------------
+messages:
+  prefix: '&#47F8FF&l[Lò Siêu Tốc] &r'
+  no-permission: '&cBạn không có quyền.'
+  cannot-break: '&cBạn không thể đập lò nung ở đây.'
+  cannot-take-fuel: '&cBạn không thể lấy nhiên liệu khỏi lò này.'
+  world-active: '&aWorld &e%world% &ađang bật lò nung siêu tốc.'
+  world-inactive: '&7World &e%world% &7không nằm trong danh sách siêu tốc.'
+  reloaded: '&aĐã tải lại config. &7Worlds: %worlds% | Tốc độ: %speed%x'
+  usage: '&e/lsf reload &7- tải lại config'
