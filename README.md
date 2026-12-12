@@ -2,6 +2,19 @@
 
 Lò nung siêu tốc theo world cho Paper 1.20.4 – 1.21.x. Ngoài danh sách world, lò chạy vanilla hoàn toàn.
 
+## Y?u c?u
+
+- Paper/Purpur 1.20.4 - 1.21.x
+- Java 21
+
+
+## C?i ??t
+
+1. T?i `LiemSuperFurnace-1.0.0.jar` t? m?c **Releases** (ho?c build ? d??i).
+2. B? v?o th? m?c `plugins/`.
+3. Kh?i ??ng l?i server.
+4. Ch?nh `plugins/LiemSuperFurnace/config.yml` n?u c?n r?i `/reload confirm`.
+
 ## Tính năng
 
 **Giới hạn theo world & loại lò**
